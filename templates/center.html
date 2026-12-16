@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Центр крови</h2>
+
+{% if message %}
+    <div class="alert alert-info">{{ message }}</div>
+{% endif %}
+
+<form method="post" class="card card-body mb-4">
+    <input type="hidden" name="action" value="add">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label">Группа крови</label>
+            <select name="blood_type" class="form-select">
+                {% for t in blood_types %}<option>{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Компонент</label>
+            <select name="component" class="form-select">
+                {% for c in components %}<option>{{ c }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-danger">Добавить пакет</button>
+        </div>
+    </div>
+</form>
+
+<h4>Пакеты крови</h4>
+<table class="table table-sm align-middle">
+    <tr><th>№</th><th>Группа</th><th>Компонент</th><th>Донор</th><th>Годен до</th><th>Статус</th><th>Действия</th></tr>
+    {% for u in storage.units %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.blood_type }}</td>
+        <td>{{ u.component }}</td>
+        <td>{{ u.donor_name or "—" }}</td>
+        <td>{{ u.expires }} ({{ u.days_left() }} дн.)</td>
+        <td><span class="badge bg-{{ u.state.color }}">{{ u.status }}</span></td>
+        <td>
+            <form method="post" class="d-inline">
+                <input type="hidden" name="unit_id" value="{{ u.id }}">
+                <button name="action" value="approve" class="btn btn-sm btn-outline-success">Годен</button>
+                <button name="action" value="issue" class="btn btn-sm btn-outline-primary">Выдать</button>
+                <button name="action" value="discard" class="btn btn-sm btn-outline-dark">Утилизировать</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

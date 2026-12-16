@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Больница</h2>
+<p>Запросите кровь — система подберёт подходящие годные пакеты.</p>
+
+<form method="post" class="card card-body mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-2">
+            <label class="form-label">Группа пациента</label>
+            <select name="blood_type" class="form-select">
+                {% for t in blood_types %}<option>{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Количество</label>
+            <input name="amount" type="number" min="1" value="1" class="form-control" required>
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">Способ подбора</label>
+            <select name="strategy" class="form-select">
+                {% for key, s in strategies.items() %}<option value="{{ key }}">{{ s.name }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-danger">Запросить кровь</button>
+        </div>
+    </div>
+</form>
+
+{% if issued is not none %}
+    {% if issued %}
+        <div class="alert alert-success">
+            Выдано пакетов: {{ issued|length }}
+            <ul class="mb-0">
+                {% for u in issued %}<li>№{{ u.id }} — {{ u.blood_type }}, {{ u.component }}, годен до {{ u.expires }}</li>{% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    {% if missing > 0 %}
+        <div class="alert alert-warning">
+            Не хватает {{ missing }} пак. — подходящим донорам отправлено уведомление.
+        </div>
+    {% endif %}
+{% endif %}
+
+<h4>Уведомления донорам</h4>
+<ul class="list-group">
+    {% for obs in storage.notifier.observers if obs.inbox %}
+        {% for msg in obs.inbox %}
+            <li class="list-group-item"><b>{{ obs.donor.name }}:</b> {{ msg }}</li>
+        {% endfor %}
+    {% else %}
+        <li class="list-group-item text-muted">Пока уведомлений нет</li>
+    {% endfor %}
+</ul>
+{% endblock %}

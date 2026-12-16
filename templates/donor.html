@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Донор</h2>
+<p>Заполните форму — мы проверим, можно ли вам сдать кровь.</p>
+
+{% if message %}
+    <div class="alert {{ 'alert-success' if success else 'alert-warning' }}">{{ message }}</div>
+{% endif %}
+
+<form method="post" class="card card-body mb-4">
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label class="form-label">Имя</label>
+            <input name="name" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Возраст</label>
+            <input name="age" type="number" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Вес, кг</label>
+            <input name="weight" type="number" class="form-control" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Группа крови</label>
+            <select name="blood_type" class="form-select">
+                {% for t in blood_types %}<option>{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Последняя сдача</label>
+            <input name="last_donation" type="date" class="form-control">
+        </div>
+    </div>
+    <button class="btn btn-danger mt-3">Проверить и записаться</button>
+</form>
+
+<h4>Записанные доноры</h4>
+<table class="table table-sm">
+    <tr><th>Имя</th><th>Возраст</th><th>Вес</th><th>Группа</th><th>Последняя сдача</th></tr>
+    {% for d in storage.donors %}
+    <tr>
+        <td>{{ d.name }}</td><td>{{ d.age }}</td><td>{{ d.weight }}</td>
+        <td>{{ d.blood_type }}</td><td>{{ d.last_donation or "—" }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
