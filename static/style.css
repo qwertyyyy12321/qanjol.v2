@@ -1,3 +1,36 @@
+/* Основной цвет сайта — глубокий красный (вместо яркого красного Bootstrap).
+   Чтобы поменять цвет везде, достаточно поменять эти две строки. */
+:root {
+    --qj-red: #b71c1c;       /* основной */
+    --qj-red-dark: #8e1414;  /* при наведении и нажатии */
+}
+
+/* Меню */
+.bg-danger {
+    background-color: var(--qj-red) !important;
+}
+
+/* Красные кнопки: «Проверить и записаться», «Добавить пакет», «Запросить кровь» */
+.btn-danger {
+    --bs-btn-bg: var(--qj-red);
+    --bs-btn-border-color: var(--qj-red);
+    --bs-btn-hover-bg: var(--qj-red-dark);
+    --bs-btn-hover-border-color: var(--qj-red-dark);
+    --bs-btn-active-bg: var(--qj-red-dark);
+    --bs-btn-active-border-color: var(--qj-red-dark);
+}
+
+/* Логотип в меню: у картинки белый фон, поэтому кладём её на белую плашку */
+.logo {
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 10px;
+}
+
+.logo img {
+    height: 44px;
+}
+
 .navbar .nav-link {
     color: rgba(255, 255, 255, 0.75);
 }

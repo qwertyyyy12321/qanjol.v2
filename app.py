@@ -24,7 +24,7 @@ def donor_page():
         last = date.fromisoformat(form["last_donation"]) if form["last_donation"] else None
         # Вся работа — одним вызовом фасада
         success, message = donation.donate(
-            form["name"], int(form["age"]), float(form["weight"]), form["blood_type"], last
+            form["name"], int(form["age"]), int(form["weight"]), form["blood_type"], last
         )
     return render_template("donor.html", page="donor", storage=storage,
                            blood_types=BLOOD_TYPES, message=message, success=success)

@@ -9,10 +9,12 @@
 <body>
     <nav class="navbar navbar-dark bg-danger mb-4">
         <div class="container">
-            <span class="navbar-brand">🩸 QanJol</span>
+            <a class="navbar-brand logo" href="/">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="QanJol — донор крови">
+            </a>
             <div class="nav">
                 <a class="nav-link {{ 'active' if page == 'donor' }}" href="/donor">Донор</a>
-                <a class="nav-link {{ 'active' if page == 'center' }}" href="/center">Центр крови</a>
+                <a class="nav-link {{ 'active' if page == 'center' }}" href="/center">Лаборатория</a>
                 <a class="nav-link {{ 'active' if page == 'hospital' }}" href="/hospital">Больница</a>
             </div>
         </div>
